@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p class="tagline">Software developer in Your City</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://github.com/your-username">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Each section is filled in from the Markdown file named in data-src -->
+    <section id="about" data-src="content/about.md"></section>
+    <section id="projects" data-src="content/projects.md"></section>
+    <section id="resume" data-src="content/resume.md"></section>
+  </main>
+
+  <footer>
+    <p>&copy; Your Name</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script>
+    document.querySelectorAll("section[data-src]").forEach(async (section) => {
+      try {
+        const res = await fetch(section.dataset.src);
+        if (!res.ok) throw new Error(res.status);
+        section.innerHTML = marked.parse(await res.text());
+      } catch {
+        section.innerHTML =
+          "<p><em>Couldn't load " + section.dataset.src +
+          ". If you opened this file directly, run a local server instead (see README).</em></p>";
+      }
+    });
+  </script>
+</body>
+</html>
